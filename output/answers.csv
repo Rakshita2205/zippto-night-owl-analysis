@@ -1,0 +1,22 @@
+Question,Business Question,Answer,Calculation / Query
+1,Delivered orders after cleaning (all 16 weeks),316981,COUNT(*) FROM cleaned delivered orders
+2,Net GMV by city since launch - Rank 1: Bengaluru,32123771.74,SUM(delivered GMV + linked refund GMV) GROUP BY city
+2,Net GMV by city since launch - Rank 2: Mumbai,29164027.49,SUM(delivered GMV + linked refund GMV) GROUP BY city
+2,Net GMV by city since launch - Rank 3: Gurugram,17017372.66,SUM(delivered GMV + linked refund GMV) GROUP BY city
+2,Net GMV by city since launch - Rank 4: Hyderabad,16815852.52,SUM(delivered GMV + linked refund GMV) GROUP BY city
+3,Share of night orders since launch,16.89,Night delivered orders / all delivered orders since launch * 100
+4,Average GMV per night order since launch,475.08,AVG(gmv) WHERE period = 'night'
+4,Average GMV per day order since launch,575.3,AVG(gmv) WHERE period = 'day'
+5,On-time delivery percentage for night,80.31,COUNT(delivered_minutes <= promised_minutes) / COUNT(non-null delivered_minutes) * 100 WHERE period='night'
+5,On-time delivery percentage for day,66.58,COUNT(delivered_minutes <= promised_minutes) / COUNT(non-null delivered_minutes) * 100 WHERE period='day'
+6,Contribution margin per night order,-25.62,"SUM(net revenue - rider cost - packaging cost) minus all night-enabled store-night costs for night orders, divided by delivered orders in the period"
+6,Contribution margin per day order,94.88,"SUM(net revenue - rider cost - packaging cost) minus all night-enabled store-night costs for night orders, divided by delivered orders in the period"
+7,City with most negative contribution margin per night order,Hyderabad (Rs. -56.49),City-wise (night revenue - rider cost - packaging - all night-enabled store-night costs) / night orders
+8,Night repeat rate,85.72,Customers with 2+ night orders / customers with 1+ night order * 100
+9,Refund rate for night orders,2.72,ABS(SUM(linked refund GMV)) / SUM(original GMV) * 100
+9,Refund rate for day orders,1.81,ABS(SUM(linked refund GMV)) / SUM(original GMV) * 100
+10,Duplicate order rows removed,3702,"COUNT of rows where order_id was duplicated, keeping first record"
+11,Raw rows with UTC timestamps,102224,COUNT(*) FROM raw orders WHERE created_at ends with 'Z'
+12,Night orders per assigned user - free_delivery,0.74671,Night orders in free_delivery / distinct assigned users in free_delivery
+12,Night orders per assigned user - control,0.65013,Night orders in control / distinct assigned users in control
+12,Free-delivery group percentage lift versus control,14.85,(Free-delivery orders per assigned user - control orders per assigned user) / control orders per assigned user * 100
